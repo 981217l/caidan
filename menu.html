@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李海瑞的私房菜 · 分类菜谱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            scroll-behavior: smooth;
+        }
+        .header {
+            background-color: #ff9800;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .nav {
+            background-color: #333;
+            text-align: center;
+            padding: 10px 0;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            display: inline-block;
+        }
+        .nav a:hover {
+            background-color: #ff9800;
+        }
+        .category-nav {
+            background-color: #fff;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+        .category-nav a {
+            display: inline-block;
+            background-color: #ff9800;
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            margin: 0 8px;
+            border-radius: 30px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        .category-nav a:hover {
+            background-color: #e68900;
+        }
+        .category-section {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .category-title {
+            font-size: 1.8rem;
+            color: #333;
+            border-left: 6px solid #ff9800;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        .menu-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 20px;
+            padding: 0 0 20px 0;
+        }
+        .card {
+            background-color: white;
+            width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: scale(1.02);
+        }
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .card h3 {
+            margin: 10px 0;
+            color: #333;
+        }
+        .card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .order-btn {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .order-btn:hover {
+            background-color: #e68900;
+        }
+        /* 订单摘要样式 */
+        .order-summary {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .order-header h3 {
+            margin: 0;
+        }
+        .submit-btn {
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-right: 10px;
+        }
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+        .clear-btn {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .clear-btn:hover {
+            background-color: #d32f2f;
+        }
+        #order-list {
+            list-style: none;
+            padding-left: 20px;
+        }
+        #order-list li {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">🍳 李海瑞的私房菜</div>
+    <div class="nav">
+        <a href="#">首页</a>
+        <a href="#">拿手菜</a>
+        <a href="#">甜品</a>
+        <a href="#">关于我</a>
+    </div>
+
+    <!-- 分类导航 -->
+    <div class="category-nav">
+        <a href="#tianpin">🍰 甜品</a>
+        <a href="#sucai">🥬 素菜</a>
+        <a href="#huncai">🍖 荤菜</a>
+        <a href="#tangshi">🥣 汤食</a>
+    </div>
+
+    <!-- 甜品分类 -->
+    <section id="tianpin" class="category-section">
+        <h2 class="category-title">🍰 甜品</h2>
+        <div class="menu-container">
+            <div class="card">
+                <img src="tiramisu.jpg" alt="提拉米苏" class="card-img">
+                <h3>提拉米苏</h3>
+                <p>意大利经典甜品，咖啡与可可的完美融合。</p>
+                <button class="order-btn" onclick="addToOrder('提拉米苏')">点我</button>
+            </div>
+            <div class="card">
+                <img src="mango.jpg" alt="芒果布丁" class="card-img">
+                <h3>芒果布丁</h3>
+                <p>清爽甜蜜，夏日必备。</p>
+                <button class="order-btn" onclick="addToOrder('芒果布丁')">点我</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 素菜分类 -->
+    <section id="sucai" class="category-section">
+        <h2 class="category-title">🥬 素菜</h2>
+        <div class="menu-container">
+            <div class="card">
+                <img src="fanqie.jpg" alt="番茄炒蛋" class="card-img">
+                <h3>番茄炒蛋</h3>
+                <p>最简单也最考功力，鸡蛋嫩滑，番茄多汁。</p>
+                <button class="order-btn" onclick="addToOrder('番茄炒蛋')">点我</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 荤菜分类 -->
+    <section id="huncai" class="category-section">
+        <h2 class="category-title">🍖 荤菜</h2>
+        <div class="menu-container">
+            <div class="card">
+                <img src="jichi.jpg" alt="可乐鸡翅" class="card-img">
+                <h3>可乐鸡翅</h3>
+                <p>我的招牌菜，鸡翅嫩滑，可乐的甜和酱油的咸完美融合。</p>
+                <button class="order-btn" onclick="addToOrder('可乐鸡翅')">点我</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 汤食分类 -->
+    <section id="tangshi" class="category-section">
+        <h2 class="category-title">🥣 汤食</h2>
+        <div class="menu-container">
+            <div class="card">
+                <img src="tomato-soup.jpg" alt="番茄蛋汤" class="card-img">
+                <h3>番茄蛋汤</h3>
+                <p>家常鲜美，暖胃舒心。</p>
+                <button class="order-btn" onclick="addToOrder('番茄蛋汤')">点我</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 订单摘要区域（包含提交订单和清除按钮） -->
+    <div class="order-summary">
+        <div class="order-header">
+            <h3>你已点的菜：</h3>
+            <div>
+                <button class="submit-btn" id="submit-order-btn">📨 提交订单</button>
+                <button class="clear-btn" id="clear-order-btn">清除全部</button>
+            </div>
+        </div>
+        <ul id="order-list"></ul>
+    </div>
+
+    <script>
+        let orderList = [];
+
+        function addToOrder(dishName) {
+            orderList.push(dishName);
+            updateOrderList();
+        }
+
+        function updateOrderList() {
+            const listElement = document.getElementById('order-list');
+            listElement.innerHTML = '';
+            orderList.forEach(dish => {
+                const li = document.createElement('li');
+                li.textContent = dish;
+                listElement.appendChild(li);
+            });
+        }
+
+        function clearOrder() {
+            orderList = [];
+            updateOrderList();
+        }
+
+        // 提交订单函数 (使用 Staticforms)
+        function submitOrder() {
+            if (orderList.length === 0) {
+                alert('你还没有点任何菜哦～');
+                return;
+            }
+
+            // 构造要发送的数据
+            const formData = new FormData();
+            // 必填字段（Staticforms 要求至少包含 name, email, message, accessKey）
+            formData.append('name', '菜谱订单');
+            formData.append('email', '2940735359@qq.com'); // 你的邮箱（收件人）
+            formData.append('message', `点的菜：${orderList.join('、')}\n数量：${orderList.length}`);
+            formData.append('accessKey', '2940735359@qq.com'); // 有些版本需要用 accessKey 验证，直接用邮箱
+
+            // 发送 POST 请求到 Staticforms
+            fetch('https://www.staticforms.xyz/submit/2940735359@qq.com', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('订单提交成功！我会尽快准备。');
+                    clearOrder(); // 提交成功后清空列表
+                } else {
+                    alert('提交失败，请稍后再试。');
+                }
+            })
+            .catch(error => {
+                alert('网络错误，请检查连接。');
+                console.error(error);
+            });
+        }
+
+        // 绑定按钮事件
+        document.getElementById('clear-order-btn').addEventListener('click', clearOrder);
+        document.getElementById('submit-order-btn').addEventListener('click', submitOrder);
+    </script>
+</body>
+</html>
